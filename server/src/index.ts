@@ -14,8 +14,9 @@ const frontendPath = path.resolve(process.cwd(), 'client', 'dist');
 
 app.use(cors({ origin: process.env.CLIENT_URL || true }));
 app.use(express.json());
-app.use('/uploads', express.static(path.join(__dirname, '../uploads')));
+const uploadDir = process.env.UPLOAD_DIR || '/app/server/uploads';
 
+app.use('/uploads', express.static(uploadDir));
 // app.get('/', (_req, res) => res.json({ ok: true, service: 'GharBhada API' }));
 
 // TEMP diagnostic — raw pg connection, bypassing Prisma, to see the real low-level error
