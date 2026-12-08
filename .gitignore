@@ -1,0 +1,13 @@
+# Dependencies
+node_modules/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Generated files
+server/src/generated/
+
+# Uploaded files
+server/uploads/
