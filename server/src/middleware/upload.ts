@@ -8,7 +8,9 @@ const uploadDir = process.env.UPLOAD_DIR || '/app/server/uploads';
 fs.mkdirSync(uploadDir, { recursive: true });
 
 const storage = multer.diskStorage({
-  destination: (_req, _file, cb) => cb(null, uploadDir),
+  destination: (_req, _file, cb) => 
+    cb(null, uploadDir),
+
 
   filename: (_req, file, cb) => {
     const ext = path.extname(file.originalname).toLowerCase();
